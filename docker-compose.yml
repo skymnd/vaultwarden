@@ -7,5 +7,16 @@ services:
       DOMAIN: "https://vaultwarden.${HOMELAB_DOMAIN}"
     volumes:
       - ./vw-data/:/data/
-    ports:
-      - 80:80
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.vaultwarden-router.rule=Host(`vaultwarden.${HOMELAB_DOMAIN}`)"
+      - "traefik.http.routers.vaultwarden-router.entrypoints=websecure"
+      - "traefik.http.routers.vaultwarden-router.tls.certresolver=le"
+      - "traefik.http.services.vaultwarden.loadbalancer.server.port=80"
+      - "traefik.http.routers.vaultwarden-router.service=vaultwarden"
+
+networks:
+  proxy:
+    external: true
