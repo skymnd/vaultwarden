@@ -18,7 +18,7 @@ services:
       - "traefik.http.routers.vaultwarden-router.service=vaultwarden"
 
   blackbox-exporter:
-    image: prom/blackbox-exporter:v0.28.0@sha256:43027b43fb785b7c5adc53bd3b5dbc1a258270a2e8aff24f477b45c4e38dac68
+    image: prom/blackbox-exporter:v0.29.1@sha256:66eae352a79e6f677aeddd8c25a9bdb017586dc5fbd230f22329213d891f94bd
     container_name: blackbox-exporter
     restart: unless-stopped
     command:
