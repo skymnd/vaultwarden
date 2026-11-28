@@ -1,0 +1,26 @@
+name: Deploy Vaultwarden VM
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 0'
+
+concurrency:
+  group: vaultwarden-vm-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: home/ansible/.gitea/workflows/deploy.yml@main
+    with:
+      deploy_host: ${{ vars.DEPLOY_HOST }}
+      deploy_path: /home/md/vaultwarden
+      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/home/vaultwarden.git' }}
+      deploy_branch: main
+      deploy_user: deploy
+      health_urls: https://vaultwarden.{HOMELAB_DOMAIN}/alive
+      health_delay: 45
+    secrets:
+      ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
+      ssh_private_key_passphrase: ${{ secrets.SSH_PRIVATE_KEY_PASSPHRASE }}
+      deploy_known_hosts: ${{ secrets.DEPLOY_KNOWN_HOSTS }}

@@ -1,4 +1,6 @@
 .*
 !.gitignore
 !*.template
+!.gitea/
+!.gitea/**
 vw-data/
